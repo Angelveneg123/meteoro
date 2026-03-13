@@ -1,0 +1,255 @@
+
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(180deg,#070012,#15002e,#22003b);
+font-family:'Dancing Script',cursive;
+color:white;
+}
+
+/* LUNA */
+
+.luna{
+position:absolute;
+top:-200px;
+left:50%;
+transform:translateX(-50%);
+width:700px;
+height:700px;
+border-radius:50%;
+background:radial-gradient(circle,#fff6d5 5%,#d7b3ff 40%,transparent 70%);
+box-shadow:0 0 200px #ffe4c4,0 0 400px #a87dff;
+animation:latir 10s infinite ease-in-out;
+}
+
+@keyframes latir{
+0%,100%{transform:translateX(-50%) scale(1);}
+50%{transform:translateX(-50%) scale(1.08);}
+}
+
+/* TEXTO */
+
+.texto{
+position:absolute;
+bottom:15%;
+left:50%;
+transform:translateX(-50%);
+font-size:70px;
+opacity:0;
+transition:2s;
+text-shadow:0 0 40px pink,0 0 80px violet;
+}
+
+.texto.mostrar{opacity:1}
+
+/* PERSONAJES */
+
+.personaje{
+position:absolute;
+bottom:40px;
+width:200px;
+animation:flotar 8s infinite ease-in-out;
+filter:drop-shadow(0 0 20px pink);
+
+/* 👇 IMPORTANTE */
+transition: all 6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Movimiento romántico al centro */
+
+.escena-activa .milo{
+left:45%;
+transform:translateX(-120px) rotate(-4deg);
+}
+
+.escena-activa .kida{
+right:45%;
+transform:translateX(120px) rotate(4deg);
+}
+
+.milo{left:5%}
+.kida{right:5%}
+
+@keyframes flotar{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-25px)}
+}
+
+/* CORAZONES */
+
+.corazon{
+position:absolute;
+font-size:30px;
+animation:subir 12s linear infinite;
+opacity:0;
+}
+
+@keyframes subir{
+0%{transform:translateY(110vh);opacity:0}
+10%{opacity:1}
+90%{opacity:1}
+100%{transform:translateY(-20vh);opacity:0}
+}
+
+/* ======================
+   COMETA ANIME REAL
+====================== */
+
+.cometa{
+position:absolute;
+width:24px;
+height:24px;
+border-radius:50%;
+background:white;
+box-shadow:
+0 0 20px white,
+0 0 60px cyan,
+0 0 120px violet,
+0 0 200px pink;
+pointer-events:none;
+z-index:100;
+}
+
+.cola{
+position:absolute;
+width:1200px;
+height:140px;
+background:linear-gradient(90deg,
+transparent,
+rgba(0,255,255,0.8),
+rgba(120,120,255,0.6),
+rgba(255,120,255,0.5),
+transparent);
+filter:blur(35px);
+transform-origin:right center;
+border-radius:50%;
+}
+
+.particula{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px cyan,0 0 25px violet;
+pointer-events:none;
+}
+
+/* METEOROS */
+
+.meteoro{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 15px cyan,0 0 40px violet;
+pointer-events:none;
+}
+
+/* =========================
+   RESPONSIVE MASTER SYSTEM
+========================= */
+
+/* LUNA RESPONSIVE */
+
+.luna{
+width:clamp(300px,70vw,900px);
+height:clamp(300px,70vw,900px);
+top:-25vh;
+}
+
+/* TEXTO RESPONSIVE */
+
+.texto{
+font-size:clamp(28px,6vw,70px);
+bottom:12vh;
+padding:0 20px;
+text-align:center;
+white-space:normal;
+}
+
+/* PERSONAJES RESPONSIVE */
+
+.personaje{
+width:clamp(120px,22vw,260px);
+bottom:5vh;
+}
+
+/* COMETA RESPONSIVE */
+
+.cometa{
+transform:scale(clamp(0.6,1.5vw,1.2));
+}
+
+/* COLA RESPONSIVE */
+
+.cola{
+width:clamp(400px,80vw,1200px);
+height:clamp(60px,12vw,160px);
+}
+
+/* CORAZONES RESPONSIVE */
+
+.corazon{
+font-size:clamp(18px,4vw,32px);
+}
+
+/* ===== TABLET ===== */
+
+@media (max-width:900px){
+
+.personaje{
+width:clamp(110px,26vw,200px);
+}
+
+.texto{
+bottom:10vh;
+}
+
+}
+
+/* ===== CELULAR ===== */
+
+@media (max-width:600px){
+
+.personaje{
+width:clamp(90px,30vw,150px);
+bottom:3vh;
+}
+
+.milo{
+left:2%;
+}
+
+.kida{
+right:2%;
+}
+
+.texto{
+font-size:clamp(22px,7vw,40px);
+bottom:8vh;
+}
+
+.luna{
+top:-18vh;
+}
+
+}
+
+/* ===== CELULAR MUY PEQUEÑO ===== */
+
+@media (max-width:400px){
+
+.texto{
+font-size:20px;
+}
+
+.personaje{
+width:80px;
+}
+
+}
+
